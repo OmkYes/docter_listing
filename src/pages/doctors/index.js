@@ -9,10 +9,20 @@ const DoctorListingPage = () => {
     const searchParams = useSearchParams();
     const location = searchParams.get('location');
     const specialization = searchParams.get('specialization');
-    const { data } = useGetDoctersBySearchQuery({ location, specialization });
+    const { data, isLoading, error } = useGetDoctersBySearchQuery({ location, specialization });
 
     console.log(data?.result);
+    if (isLoading) {
+        return (
+            <div className="flex justify-center items-center min-h-[200px]">
+                <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+        );
+    }
 
+    if (error) {
+        return <div className="text-red-500 text-center">Failed to load doctors.</div>;
+    }
     return (
         <div className="p-6 max-w-4xl mx-auto">
             <h1 className="text-2xl font-semibold lg:mb-1 mb-5">Doctors available : <p className='inline'>{data?.result?.length}</p></h1>
